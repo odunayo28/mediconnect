@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Splash</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        color: #0b1745;
+      }
+
+      .splash {
+        width: min(400px, 95vw);
+        padding: 32px 24px 30px;
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        margin-bottom: 18px;
+      }
+
+      .logo .medi { color: #2f88ff; }
+      .logo .connect { color: #17b856; }
+
+      .pager {
+        display: inline-flex;
+        gap: 10px;
+        margin: 20px auto 40px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #d6dce6;
+      }
+
+      .dot.active { background: #2f88ff; }
+
+      .copyright {
+        font-size: 11px;
+        color: #6e7b95;
+        margin-top: 32px;
+      }
+
+      .hero {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 220px;
+        height: 220px;
+        border-radius: 20px;
+        background: radial-gradient(circle at 30% 20%, #f2f8ff 0%, #ffffff 52%), url('https://i.imgur.com/RZ3wHxA.png') no-repeat center/cover;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="splash">
+      <div class="hero"></div>
+      <div class="logo"><span class="medi">Medi</span><span class="connect">Connect</span></div>
+      <div class="pager">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="copyright">herimpactbuilders</div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Appointments</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; background: #f8fafc; font-family: "Segoe UI", "Roboto", Arial, sans-serif; color: #0f172a; }
+      .container { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 90px; }
+      .header { display: flex; align-items: center; gap: 10px; padding: 15px 16px 8px; }
+      .back { width: 34px; height: 34px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; display: grid; place-items: center; font-size: 1rem; cursor: pointer; }
+      .heading { font-size: 1.22rem; font-weight: 800; }
+      .calendar { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; margin: 0 16px 10px; padding: 14px; }
+      .calendar-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .arrow { width: 32px; height: 32px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; place-items: center; cursor: pointer; }
+      .month { font-weight: 700; font-size: 1rem; }
+      .day-labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; font-size: 0.72rem; color: #64748b; }
+      .date-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 6px; gap: 4px; }
+      .date-cell { width: 38px; height: 34px; line-height: 34px; border-radius: 8px; text-align: center; font-size: 0.82rem; color: #667085; }
+      .date-cell.today { background: #dbeafe; color: #1d4ed8; font-weight: 700; }
+      .date-cell.selected { background: #60a5fa; color: #fff; font-weight: 700; }
+      .appointments { margin: 16px 16px 0; }
+      .section-title { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+      .appointment-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
+      .avatar { width: 52px; height: 52px; border-radius: 16px; background: #cbd5e1; }
+      .doc-info { display: flex; flex-direction: column; gap: 3px; }
+      .doc-name { font-weight: 700; font-size: 0.95rem; }
+      .doc-spec { font-size: 0.75rem; color: #64748b; }
+      .details { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #475569; margin-top: 4px; }
+      .details span { display: inline-flex; align-items: center; gap: 4px; }
+      .tag { margin-top: 8px; background: #e0f2fe; color: #0369a1; border-radius: 999px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; }
+      .action-row { display: flex; align-items: center; gap: 10px; margin: 14px 16px 10px; }
+      .btn-book { flex: 1; border: none; border-radius: 14px; padding: 12px 14px; background: linear-gradient(90deg, #2d86ff 0%, #10b981 100%); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+      .mic { width: 52px; height: 52px; border-radius: 50%; border: none; background: #33b6ff; color: #fff; font-size: 1.5rem; box-shadow: 0 10px 22px rgba(51, 182, 255, 0.3); cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #64748b; font-size: 0.68rem; text-decoration: none; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+      .tab-icon { font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <button class="back" aria-label="Back">←</button>
+        <h1 class="heading">My Appointments</h1>
+      </header>
+      <section class="calendar">
+        <div class="calendar-top"><button class="arrow" aria-label="Previous">‹</button><div class="month">March 2026</div><button class="arrow" aria-label="Next">›</button></div>
+        <div class="day-labels"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="date-grid">
+          <div class="date-cell">1</div><div class="date-cell">2</div><div class="date-cell">3</div><div class="date-cell">4</div><div class="date-cell">5</div><div class="date-cell">6</div><div class="date-cell">7</div>
+          <div class="date-cell">8</div><div class="date-cell">9</div><div class="date-cell">10</div><div class="date-cell">11</div><div class="date-cell">12</div><div class="date-cell">13</div><div class="date-cell">14</div>
+          <div class="date-cell">15</div><div class="date-cell">16</div><div class="date-cell selected">17</div><div class="date-cell">18</div><div class="date-cell">19</div><div class="date-cell">20</div><div class="date-cell">21</div>
+          <div class="date-cell">22</div><div class="date-cell today">23</div><div class="date-cell">24</div><div class="date-cell">25</div><div class="date-cell">26</div><div class="date-cell">27</div><div class="date-cell">28</div>
+          <div class="date-cell">29</div><div class="date-cell selected">30</div><div class="date-cell">31</div><div class="date-cell"></div><div class="date-cell"></div><div class="date-cell"></div><div class="date-cell"></div>
+        </div>
+      </section>
+      <section class="appointments">
+        <h2 class="section-title">All Appointments</h2>
+        <article class="appointment-card">
+          <div class="avatar"></div>
+          <div class="doc-info">
+            <span class="doc-name">Dr. Bayo Ogundimu</span>
+            <span class="doc-spec">General Practitioner</span>
+            <div class="details"><span>📅 23 Mar 2026</span><span>⏱️ 10:30 AM</span><span>📍 Lagos Central Clinic</span></div>
+            <span class="tag">Diagnosis: Upper Respiratory Tract Infection</span>
+          </div>
+          <div></div>
+        </article>
+      </section>
+      <div class="action-row"><button class="btn-book">+ Book New Appointment</button><button class="mic" aria-label="Voice action">🎙</button></div>
+    </main>
+    <nav class="bottom-nav">
+      <a class="tab" href="#"><span class="tab-icon">🏠</span><span>Home</span></a>
+      <a class="tab" href="#"><span class="tab-icon">🩺</span><span>Doctors</span></a>
+      <a class="tab active" href="#"><span class="tab-icon">📅</span><span>Appts</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📈</span><span>Health</span></a>
+      <a class="tab" href="#"><span class="tab-icon">👤</span><span>Profile</span></a>
+    </nav>
+  </body>
+</html>

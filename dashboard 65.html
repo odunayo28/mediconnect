@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Health Dashboard</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #f8fafc; font-family: "Segoe UI", "Roboto", Arial, sans-serif; min-height: 100vh; }
+      .wrap { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 88px; }
+      .header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+      .back { width: 35px; height: 35px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; display: grid; place-items: center; cursor: pointer; }
+      .title { font-size: 1.2rem; font-weight: 700; }
+      .icon { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; place-items: center; cursor: pointer; }
+      .card { margin: 8px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
+      .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .chart-title { font-weight: 700; font-size: 1rem; }
+      .chart-box { height: 105px; border-radius: 12px; background: linear-gradient(180deg, #f8fafc 50%, #ffffff 100%); border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.87rem; margin-top: 5px; }
+      .small-card-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 16px; }
+      .small-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+      .small-card strong { font-size: 1.1rem; color: #0f172a; }
+      .small-card span { color: #64748b; font-size: 0.78rem; }
+      .stats-grid { margin: 8px 16px; display: grid; gap: 10px; }
+      .stat-card { border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; padding: 10px; }
+      .stat-title { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; }
+      .stat-values { display: flex; flex-wrap: wrap; gap: 8px; }
+      .stat-pill { border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 10px; font-size: 0.84rem; color: #0f172a; background: #f8fafc; }
+      .btn-room { margin: 10px 16px 20px; width: calc(100% - 32px); padding: 10px 0; background: #dbeafe; border: 1px solid #93c5fd; border-radius: 14px; color: #0f4ab8; font-weight: 700; text-align: center; cursor: pointer; }
+      .mic-btn { position: fixed; right: 18px; bottom: 84px; width: 52px; height: 52px; border-radius: 50%; border: none; background: #33b6ff; color: white; display: grid; place-items: center; box-shadow: 0 12px 24px rgba(51, 182, 255, 0.32); font-size: 1.5rem; cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.68rem; color: #64748b; text-decoration: none; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header"><button class="back">←</button><div class="title">Health Dashboard</div><button class="icon">⏳</button></header>
+      <article class="card"><div class="chart-header"><span class="chart-title">Temperature</span><button class="icon">+</button></div><div class="chart-box">[Temperature chart]</div></article>
+      <article class="card"><div class="chart-header"><span class="chart-title">Blood Pressure</span><button class="icon">+</button></div><div class="chart-box">[Blood pressure chart]</div></article>
+      <section class="small-card-row"><div class="small-card"><div><strong>3</strong><div>Water (glasses today)</div></div></div><div class="small-card"><div><strong>7 hrs</strong><div>Sleep last night</div></div></div></section>
+      <article class="card"><div class="chart-header"><span class="chart-title">Weight (kg)</span><button class="icon">+</button></div><div class="chart-box">[Weight chart]</div></article>
+      <section class="stats-grid"><div class="stat-card"><div class="stat-title">Health Tips for You</div><div class="stat-values"><span class="stat-pill">Drink at least 8 glasses of water daily</span><span class="stat-pill">Walk for 30 minutes everyday</span><span class="stat-pill">Include fruits and vegetables in every meal</span><span class="stat-pill">Get 7-8 hours of sleep each night</span><span class="stat-pill">Practice deep breathing exercises for 5 minutes daily</span><span class="stat-pill">Limit screen time 1 hour before bed</span></div></div></section>
+      <button class="btn-room">Open Health Room</button>
+    </main>
+    <button class="mic-btn">🎙</button>
+    <nav class="bottom-nav">
+      <a class="tab" href="#"><span>🏠</span><span>Home</span></a>
+      <a class="tab" href="#"><span>🩺</span><span>Doctors</span></a>
+      <a class="tab" href="#"><span>📅</span><span>Appts</span></a>
+      <a class="tab active" href="#"><span>📈</span><span>Health</span></a>
+      <a class="tab" href="#"><span>👤</span><span>Profile</span></a>
+    </nav>
+  </body>
+</html>

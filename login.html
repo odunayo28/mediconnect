@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Login</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f0f9ff 0%, #f8fafb 100%);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+      }
+
+      .auth-panel {
+        width: min(400px, 90vw);
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        padding: 40px 24px;
+      }
+
+      .logo-section {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .logo .medi {
+        color: #2d86ff;
+      }
+
+      .logo .connect {
+        color: #10b981;
+      }
+
+      .heading {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .heading h1 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a202c;
+        margin: 0;
+      }
+
+      .form-group {
+        margin-bottom: 14px;
+        position: relative;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color 0.2s;
+        background: #fff;
+      }
+
+      .form-group input::placeholder {
+        color: #a0aec0;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #2d86ff;
+        box-shadow: 0 0 0 3px rgba(45, 134, 255, 0.1);
+      }
+
+      .forgot-password {
+        text-align: right;
+        margin-bottom: 20px;
+      }
+
+      .forgot-password a {
+        font-size: 12px;
+        color: #2d86ff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .forgot-password a:hover {
+        color: #2070e8;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 24px 0;
+        gap: 12px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+      }
+
+      .divider-text {
+        font-size: 13px;
+        color: #718096;
+        font-weight: 500;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .social-btn:hover {
+        border-color: #cbd5e0;
+        background: #f7fafc;
+      }
+
+      .btn-main {
+        width: 100%;
+        padding: 12px 14px;
+        background: #2d86ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 16px;
+      }
+
+      .btn-main:hover {
+        background: #2070e8;
+      }
+
+      .signup-section {
+        text-align: center;
+        font-size: 13px;
+        color: #718096;
+      }
+
+      .signup-section a {
+        color: #2d86ff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      .signup-section a:hover {
+        color: #2070e8;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="auth-panel">
+      <div class="logo-section">
+        <div class="logo">
+          <span class="medi">Medi</span><span class="connect">Connect</span>
+        </div>
+      </div>
+
+      <div class="heading">
+        <h1>Welcome Back!</h1>
+      </div>
+
+      <form>
+        <div class="form-group">
+          <input id="email" type="email" placeholder="Email Address" required />
+        </div>
+
+        <div class="form-group">
+          <input id="password" type="password" placeholder="Password" required />
+        </div>
+
+        <div class="forgot-password">
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn-main" type="submit">Continue</button>
+
+        <div class="divider">
+          <span class="divider-text">or continue with</span>
+        </div>
+
+        <div class="social-buttons">
+          <button class="social-btn" type="button" title="Google">
+            <span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/3840px-Google_%22G%22_logo.svg.png
+                " alt="Google" style="width: 20px; height: 20px;"></span>
+          </button>
+          <button class="social-btn" type="button" title="Apple">
+            <span><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg
+                " alt="Apple" style="width: 20px; height: 20px;"></span>
+          </button>
+        </div>
+
+        <p class="signup-section">
+          Don't have an Account? <a href="#">Create an account</a>
+        </p>
+      </form>
+    </section>
+  </body>
+</html>

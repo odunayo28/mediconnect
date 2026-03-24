@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Doctor Profile</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+      .app { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 88px; }
+      .header { display: flex; align-items: center; gap: 10px; padding: 16px; }
+      .back { width: 34px; height: 34px; border: 1px solid #e2e8f0; border-radius: 10px; display: grid; place-items: center; background: #fff; font-size: 1rem; cursor: pointer; }
+      .title { font-size: 1.2rem; font-weight: 700; }
+      .profile-card { margin: 8px 14px; border: 1px solid #dbeafe; border-radius: 16px; padding: 14px; background: #fff; }
+      .media { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .avatar { width: 60px; height: 60px; border-radius: 18px; background: #cfd8e3; }
+      .name-block { display: flex; flex-direction: column; gap: 2px; }
+      .doc-name { font-weight: 700; font-size: 1.04rem; }
+      .spec { color: #64748b; font-size: 0.84rem; }
+      .rating { display: inline-flex; align-items: center; gap: 4px; color: #f59e0b; font-size: 0.84rem; }
+      .stats { display: flex; gap: 8px; margin: 10px -6px 0; }
+      .stat-item { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; text-align: center; }
+      .stat-value { font-weight: 700; color: #0f172a; }
+      .stat-label { color: #64748b; font-size: 0.75rem; margin-top: 4px; }
+      .about-card { margin: 10px 14px; padding: 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+      .section-heading { font-size: 1rem; font-weight: 700; margin: 10px 14px 6px; }
+      .about-text { color: #475569; font-size: 0.9rem; line-height: 1.4; }
+      .clinic-card { margin: 10px 14px; border: 1px solid #dbeafe; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+      .clinic-icon { width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; display: grid; place-items: center; color: #1d4ed8; }
+      .clinic-details { font-size: 0.84rem; }
+      .clinic-name-small { font-weight: 700; }
+      .clinic-addr { color: #64748b; font-size: 0.8rem; margin-top: 2px; }
+      .times { margin: 10px 16px 6px; display: flex; gap: 8px; }
+      .day-btn { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #334155; font-size: 0.84rem; cursor: pointer; }
+      .day-btn.active { border-color: #0ea5e9; background: #dbeafe; color: #0c4a6e; font-weight: 700; }
+      .slot-grid { margin: 8px 14px 12px; display: grid; gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .slot { border: 1px solid #dbeafe; background: #fff; padding: 10px; border-radius: 10px; color: #0f172a; font-weight: 700; font-size: 0.88rem; text-align: center; cursor: pointer; }
+      .slot.active { background: #bfdbfe; border-color: #93c5fd; color: #1d4ed8; }
+      .select-btn { margin: 10px 14px; width: calc(100% - 28px); text-align: center; padding: 12px 0; background: #dbeafe; border: 1px solid #93c5fd; border-radius: 14px; color: #0d6efd; font-weight: 700; cursor: pointer; }
+      .mic-btn { position: fixed; right: 16px; bottom: 82px; width: 54px; height: 54px; border-radius: 50%; border: none; background: #33b6ff; color: #fff; font-size: 1.45rem; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(51, 182, 255, 0.32); cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #64748b; font-size: 0.68rem; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+      .tab-icon { font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header"><button class="back">←</button><h1 class="title">Doctor Profile</h1></header>
+      <section class="profile-card">
+        <div class="media"><div class="avatar"></div><div class="name-block"><div class="doc-name">Dr. Bayo Ogundimu</div><div class="spec">General Practitioner</div><div class="rating">⭐ 4.8 (124)</div></div></div>
+        <div class="stats"><div class="stat-item"><div class="stat-value">1.2km</div><div class="stat-label">Distance</div></div><div class="stat-item"><div class="stat-value">#5,000</div><div class="stat-label">Consult Fee</div></div><div class="stat-item"><div class="stat-value">2 Lang</div><div class="stat-label">Languages</div></div></div>
+      </section>
+      <section class="about-card"><h2 class="section-heading">About</h2><p class="about-text">Over 15 years of experience in general medicine. Specializes in primary care and preventive health.</p></section>
+      <section class="clinic-card"><div class="clinic-icon">📍</div><div class="clinic-details"><div class="clinic-name-small">Lagos Central Clinic</div><div class="clinic-addr">1.2km away</div></div></section>
+      <h2 class="section-heading">Available Times</h2>
+      <div class="times"><button class="day-btn active">Today</button><button class="day-btn">Tomorrow</button><button class="day-btn">Day After</button></div>
+      <div class="slot-grid"><button class="slot active">9:00 AM</button><button class="slot">10:30 AM</button><button class="slot">2:00 PM</button><button class="slot">4:00 PM</button></div>
+      <button class="select-btn">Select a time slot</button>
+      <button class="mic-btn" aria-label="Voice action">🎙</button>
+    </main>
+    <nav class="bottom-nav">
+      <a class="tab" href="#"><span class="tab-icon">🏠</span><span>Home</span></a>
+      <a class="tab" href="#"><span class="tab-icon">🩺</span><span>Doctors</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📅</span><span>Appts</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📈</span><span>Health</span></a>
+      <a class="tab active" href="#"><span class="tab-icon">👤</span><span>Profile</span></a>
+    </nav>
+  </body>
+</html>

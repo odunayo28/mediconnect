@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <style>
+         h2 {
+             color:red;
+         }
+         p {
+             color:blue;
+         }
+         .yellow-text {
+              color;
+      </style>
+
+   </head>
+   <body
+      style="background-color:#f5f3ed;"
+   >
+   <h2>heading one</h2>
+       <h2>heading two</h2>
+       <p>this ia a paragrah</p>
+
+       <button>create account</button>
+       <br/>
+       <br/>
+       <button>login to account</button>
+
+   </body>
+</html>

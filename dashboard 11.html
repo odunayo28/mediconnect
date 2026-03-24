@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Doctor Profile</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #f8fafc; font-family: "Segoe UI", "Roboto", Arial, sans-serif; color: #0f172a; min-height: 100vh; }
+      .app { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 88px; }
+      .header { display: flex; align-items: center; gap: 10px; padding: 16px; }
+      .back { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; place-items: center; background: #fff; cursor: pointer; }
+      .title { font-size: 1.2rem; font-weight: 700; }
+      .profile-card { margin: 8px 14px; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; }
+      .profile-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .avatar { width: 64px; height: 64px; border-radius: 18px; background: #cfd8e3; }
+      .name-wrap { display: grid; gap: 2px; }
+      .doc-name { font-size: 1rem; font-weight: 700; }
+      .doc-spec { color: #64748b; font-size: 0.84rem; }
+      .rating { color: #f59e0b; font-size: 0.84rem; margin-top: 3px; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+      .stat-box { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; padding: 8px; text-align: center; }
+      .stat-value { font-size: 0.9rem; font-weight: 700; }
+      .stat-label { font-size: 0.73rem; color: #64748b; margin-top: 2px; }
+      .section { margin: 12px 14px; }
+      .section-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+      .section-text { color: #475569; font-size: 0.9rem; line-height: 1.4; }
+      .clinic-card { margin: 10px 14px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; padding: 10px; display: flex; align-items: center; gap: 10px; }
+      .clinic-icon { width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; display: grid; place-items: center; color: #1d4ed8; }
+      .clinic-name { font-size: 0.9rem; font-weight: 700; }
+      .clinic-distance { font-size: 0.78rem; color: #64748b; margin-top: 2px; }
+      .available-title { margin: 12px 14px 6px; font-size: 1rem; font-weight: 700; }
+      .day-selector { display: flex; gap: 8px; margin: 0 14px 10px; }
+      .day-btn { flex: 1; padding: 10px 0; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 700; cursor: pointer; }
+      .day-btn.active { border-color: #3b82f6; background: #3b82f6; color: #ffffff; }
+      .slots { margin: 0 14px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+      .slot { border: 1px solid #cbd5e1; border-radius: 11px; background: #fff; padding: 10px 0; text-align: center; font-weight: 700; color: #0f172a; cursor: pointer; }
+      .slot.active { border-color: #3b82f6; background: #dbeafe; color: #1d4ed8; }
+      .select-btn { margin: 0 14px 14px; padding: 12px 0; border-radius: 14px; border: none; background: #dbf2ff; color: #0f7ce8; font-weight: 700; cursor: pointer; }
+      .mic-btn { position: fixed; right: 16px; bottom: 88px; width: 54px; height: 54px; border-radius: 50%; border: none; background: #33b6ff; color: #fff; font-size: 1.5rem; display: grid; place-items: center; box-shadow: 0 12px 24px rgba(51, 182, 255, 0.32); cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.68rem; color: #64748b; text-decoration: none; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+      .tab-icon { font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header"><button class="back">←</button><h1 class="title">Doctor Profile</h1></header>
+      <section class="profile-card">
+        <div class="profile-top"><div class="avatar"></div><div class="name-wrap"><div class="doc-name">Dr. Aisha Lawanson</div><div class="doc-spec">Gynaecologist</div><div class="rating">⭐ 4.9 (73)</div></div></div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-value">2.1 km</div><div class="stat-label">Distance</div></div>
+          <div class="stat-box"><div class="stat-value">₦12,000</div><div class="stat-label">Consult</div></div>
+          <div class="stat-box"><div class="stat-value">1 Lang</div><div class="stat-label">Languages</div></div>
+        </div>
+      </section>
+      <section class="section"><div class="section-title">About</div><div class="section-text">Compassionate women’s health specialist with focus on maternal care and reproductive health.</div></section>
+      <section class="clinic-card"><div class="clinic-icon">📍</div><div><div class="clinic-name">Women’s wellness Center</div><div class="clinic-distance">2.1 km away</div></div></section>
+      <div class="available-title">Available Times</div>
+      <div class="day-selector"><button class="day-btn active">Today</button><button class="day-btn">Tomorrow</button><button class="day-btn">Day After</button></div>
+      <div class="slots"><button class="slot active">9:30 AM</button><button class="slot">12:00 PM</button><button class="slot">3:00 PM</button><button class="slot">4:30 PM</button></div>
+      <button class="select-btn">Select a time slot</button>
+      <button class="mic-btn">🎙</button>
+      <nav class="bottom-nav">
+        <a class="tab" href="#"><span class="tab-icon">🏠</span><span>Home</span></a>
+        <a class="tab" href="#"><span class="tab-icon">🔍</span><span>Doctors</span></a>
+        <a class="tab" href="#"><span class="tab-icon">📅</span><span>Appts</span></a>
+        <a class="tab" href="#"><span class="tab-icon">📈</span><span>Health</span></a>
+        <a class="tab active" href="#"><span class="tab-icon">👤</span><span>Profile</span></a>
+      </nav>
+    </main>
+  </body>
+</html>

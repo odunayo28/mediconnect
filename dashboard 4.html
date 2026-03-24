@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Profile</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #f4f6fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; min-height: 100vh; }
+      .app { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 94px; }
+      .header { display: flex; align-items: center; gap: 10px; padding: 16px; }
+      .back { width: 34px; height: 34px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; display: grid; place-items: center; font-size: 1rem; cursor: pointer; }
+      .header-title { font-size: 1.2rem; font-weight: 700; }
+      .profile-card { margin: 12px 12px 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center; }
+      .avatar { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 10px; background: #cbd5e1; }
+      .name { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+      .email { font-size: 0.9rem; color: #64748b; }
+      .menu { margin: 8px 12px 8px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; }
+      .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; cursor: pointer; }
+      .menu-item:last-child { border-bottom: none; }
+      .menu-item-left { display: flex; align-items: center; gap: 10px; }
+      .icon-wrap { width: 30px; height: 30px; border-radius: 8px; background: #eff6ff; display: grid; place-items: center; color: #2563eb; font-size: 1rem; }
+      .item-title { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
+      .item-sub { font-size: 0.78rem; color: #6b7280; }
+      .toggle { width: 42px; height: 24px; border-radius: 999px; background: #e2e8f0; position: relative; display: inline-block; }
+      .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+      .toggle.active { background: #38bdf8; }
+      .toggle.active::after { transform: translateX(18px); }
+      .doctor-banner { margin: 8px 12px; background: #dff6ec; border: 1px solid #8ce7b9; border-radius: 14px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+      .doctor-banner span { color: #0f766e; font-size: 0.96rem; font-weight: 600; }
+      .doctor-banner button { border: none; border-radius: 8px; background: #22b07d; color: #fff; padding: 8px 12px; cursor: pointer; font-weight: 700; }
+      .logout { margin: 9px 12px 0; padding: 12px; border: 1px solid #e2e8f0; border-radius: 14px; text-align: center; color: #3b82f6; font-weight: 700; background: #eff6ff; cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #64748b; font-size: 0.68rem; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+      .tab-icon { font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <article class="app">
+      <header class="header">
+        <button class="back">←</button>
+        <h1 class="header-title">Profile</h1>
+      </header>
+      <section class="profile-card">
+        <div class="avatar"></div>
+        <div class="name">Grace James</div>
+        <div class="email">Gracejames@gmail.com</div>
+      </section>
+      <section class="menu">
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">📅</span><div><div class="item-title">My Appointments</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">📜</span><div><div class="item-title">Consultation History</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">❤</span><div><div class="item-title">Health Dashboard</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">📍</span><div><div class="item-title">Health Dashboard</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">🩺</span><div><div class="item-title">Join as a Doctor</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">🌐</span><div><div class="item-title">Language</div><div class="item-sub">English</div></div></div><span>›</span></div>
+        <div class="menu-item"><div class="menu-item-left"><span class="icon-wrap">🔔</span><div><div class="item-title">Notification</div></div></div><div class="toggle active"></div></div>
+      </section>
+      <section class="doctor-banner"><span>Are you a doctor? Register to join our platform</span><button>Join</button></section>
+      <button class="logout">Log Out</button>
+    </article>
+    <nav class="bottom-nav">
+      <a class="tab" href="#"><span class="tab-icon">🏠</span><span>Home</span></a>
+      <a class="tab" href="#"><span class="tab-icon">🩺</span><span>Doctors</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📅</span><span>Appts</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📈</span><span>Health</span></a>
+      <a class="tab active" href="#"><span class="tab-icon">👤</span><span>Profile</span></a>
+    </nav>
+  </body>
+</html>

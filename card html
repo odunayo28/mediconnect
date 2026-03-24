@@ -1,0 +1,51 @@
+-<!DOCTYPE html>
+<html>
+   <head>
+
+
+      <style>
+            body {
+                background-attachment: aliceblue;
+
+            }
+            .card-container {
+                background-color: white;
+                border-width: 40px;
+                border-color: white;
+                border-style: solid;
+                width: 450px;
+                border-radius: 80px;
+                box-sizing: border-box;
+            
+            
+            }
+            .card-image {
+                width: 100%;
+                height: 100%;
+                border-radius: 60px;
+                object-fit: cover;
+            }
+        </style>
+   </head> 
+   <body>
+    
+     <div class="card-container">
+        <img src="https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-image" />
+
+        <div class="card-blur">
+            <h1 class="card-title">
+                New York
+            </h1>
+            <h4 class="card-subtitle">Economy</h4>
+            <p class="card-description">
+                from $120 JFK
+            </p>
+            <button class="search-button">Search Flight</button>
+        </div>
+
+    </div>
+</body>
+</html>
+           
+
+         

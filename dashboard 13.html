@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Select Location</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #fff; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; min-height: 100vh; }
+      .container { max-width: 420px; margin: 0 auto; }
+      .heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; color: #64748b; padding: 18px 20px 14px; text-transform: uppercase; }
+      .locations { display: flex; flex-direction: column; }
+      .location-item { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.15s ease; }
+      .location-item:hover { background: #f8fafc; }
+      .location-item:last-child { border-bottom: none; }
+      .location-name { font-weight: 700; font-size: 0.98rem; color: #0f172a; }
+      .location-sub { font-size: 0.82rem; color: #94a3b8; margin-top: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="heading">Select your location</h1>
+      <div class="locations">
+        <div class="location-item"><div class="location-name">Lagos</div><div class="location-sub">Lagos Island/ VI</div></div>
+        <div class="location-item"><div class="location-name">Ikeja</div><div class="location-sub">Lagos Mainland</div></div>
+        <div class="location-item"><div class="location-name">Abuia</div><div class="location-sub">FCC Central</div></div>
+        <div class="location-item"><div class="location-name">Ibadan</div><div class="location-sub">Oyo State</div></div>
+        <div class="location-item"><div class="location-name">Port Harcourt</div><div class="location-sub">Rivers State</div></div>
+        <div class="location-item"><div class="location-name">Kano</div><div class="location-sub">Kano Store</div></div>
+      </div>
+    </div>
+  </body>
+</html>

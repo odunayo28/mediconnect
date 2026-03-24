@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Landing</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; font-family: "Segoe UI", "Roboto", Arial, sans-serif; background: #ffffff; color: #1f2d3d; display: flex; align-items: center; justify-content: center; padding: 24px; }
+      .landing {
+        width: min(480px, 96vw);
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+        overflow: hidden;
+        text-align: center;
+        position: relative;
+      }
+      .landing-content { padding: 28px 24px 20px; position: relative; z-index: 2; }
+      .landing h1 { font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: #0f7ef9; font-weight: 800; margin-bottom: 12px; }
+      .landing p { color: #223f60; font-size: 1.05rem; line-height: 1.5; margin-bottom: 24px; }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1f81ff 0%, #28b48a 100%);
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(31, 129, 255, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(31, 129, 255, 0.35); }
+      .image-wrap {
+        margin-top: 20px;
+        display: grid;
+        place-items: center;
+      }
+      .app-image {
+        width: min(340px, 95%);
+        border-radius: 16px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      }
+      .bg-heart {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle at 30% 20%, rgba(0, 123, 255, 0.06), transparent 35%), radial-gradient(circle at 70% 30%, rgba(16, 184, 129, 0.1), transparent 42%);
+        pointer-events: none;
+      }
+      .big-heart {
+        position: absolute;
+        left: 50%;
+        top: 10%;
+        width: 320px;
+        height: 300px;
+        transform: translateX(-50%);
+        background-color: rgba(15, 126, 255, 0.07);
+        mask-image: radial-gradient(circle at 50% 45%, transparent 0%, rgba(0,0,0,1) 48%);
+      }
+      .image img {
+        max-width: 400px;
+        width: 100%; 
+        .landing { width: 100%; box-shadow: none; border-radius: 0; }
+        body { padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="landing">
+      <div class="bg-heart"></div>
+      <div class="landing-content">
+        <h1>Get healthcare,<br />Faster and easier.</h1>
+        <p>Find nearby hospitals, check symptoms and book appointment in minutes.</p>
+        <a href="#" class="cta-btn">Get started</a>
+      </div>
+      <div class="image">
+        <img src="images/mediconnect-hero.png" alt="healthcare" />
+      </div>
+    </section>
+  </body>
+</html>

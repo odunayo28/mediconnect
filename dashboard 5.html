@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediConnect - Consultation Summary</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: "Segoe UI", "Roboto", Arial, sans-serif; color: #0f172a; background: #f8fafc; min-height: 100vh; }
+      .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #fff; padding-bottom: 85px; }
+      .header { display: flex; align-items: center; gap: 10px; padding: 16px; }
+      .back { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; place-items: center; font-size: 1rem; background: #fff; cursor: pointer; }
+      .title { font-size: 1.2rem; font-weight: 700; }
+      .card { margin: 8px 16px 10px; background: #fff; border-radius: 14px; border: 1px solid #dbeafe; padding: 12px; box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06); }
+      .doctor-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .avatar { width: 56px; height: 56px; border-radius: 16px; background: #cbd5e1; }
+      .doctor-info { display: grid; gap: 2px; }
+      .doctor-name { font-size: 1.05rem; font-weight: 700; }
+      .doctor-spec { font-size: 0.82rem; color: #64748b; }
+      .meta { display: flex; align-items: center; gap: 9px; font-size: 0.8rem; color: #475569; margin: 8px 0; }
+      .meta span { display: inline-flex; align-items: center; gap: 4px; }
+      .section { margin: 2px 16px 10px; }
+      .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+      .diagnosis-card { background: #eef6ff; border-radius: 12px; border: 1px solid #dbeafe; padding: 10px; color: #334155; font-size: 0.86rem; line-height: 1.4; }
+      .medications { margin-top: 12px; display: grid; gap: 10px; }
+      .med-card { display: flex; align-items: center; justify-content: space-between; border-radius: 12px; border: 1px solid #cfe7ff; padding: 11px 12px; background: #fff; }
+      .med-info { display: grid; gap: 2px; }
+      .med-name { font-size: 0.94rem; font-weight: 700; }
+      .med-dose { font-size: 0.78rem; color: #64748b; }
+      .med-duration { font-size: 0.74rem; color: #94a3b8; }
+      .pill-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #bae6fd; display: grid; place-items: center; background: #e0f2fe; color: #0369a1; font-size: 1rem; cursor: pointer; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: center; }
+      .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #64748b; font-size: 0.68rem; }
+      .tab.active { color: #2563eb; font-weight: 700; }
+      .tab-icon { font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main class="screen">
+      <header class="header"><button class="back">←</button><h1 class="title">Consultation Summary</h1></header>
+      <section class="card">
+        <div class="doctor-header"><div class="avatar"></div><div class="doctor-info"><div class="doctor-name">Dr. Bayo Ogundimu</div><div class="doctor-spec">General Practitioner</div></div></div>
+        <div class="meta">
+          <span>📅 23 Mar 2026</span>
+          <span>⏱ 10:30 AM</span>
+          <span>📍 Lagos Central Clinic</span>
+        </div>
+      </section>
+      <section class="section"><h2 class="section-title">Diagnosis</h2><div class="diagnosis-card">Upper Respiratory Tract Infection<br><span style="font-size:0.84rem;color:#64748b;margin-top:6px;display:block;">Patient presented with sore throat, mild fever, and nasal congestion for 3 days. Vitals are stable. Prescribed antibiotics and rest.</span></div></section>
+      <section class="section"><h2 class="section-title">Prescribed Medications</h2><div class="medications">
+        <div class="med-card"><div class="med-info"><div class="med-name">Amoxicillin 500mg</div><div class="med-dose">1 capsule • 3 times daily</div><div class="med-duration">Duration: 7 days</div></div><button class="pill-btn">💊</button></div>
+        <div class="med-card"><div class="med-info"><div class="med-name">Paracetamol 500mg</div><div class="med-dose">2 tablets • As needed (max 4 times daily)</div><div class="med-duration">Duration: 5 days</div></div><button class="pill-btn">💊</button></div>
+        <div class="med-card"><div class="med-info"><div class="med-name">Vitamin C 1000mg</div><div class="med-dose">1 tablets • Once daily</div><div class="med-duration">Duration: 14 days</div></div><button class="pill-btn">💊</button></div>
+      </div></section>
+    </main>
+    <nav class="bottom-nav">
+      <a class="tab" href="#"><span class="tab-icon">🏠</span><span>Home</span></a>
+      <a class="tab" href="#"><span class="tab-icon">🩺</span><span>Doctors</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📅</span><span>Appts</span></a>
+      <a class="tab" href="#"><span class="tab-icon">📈</span><span>Health</span></a>
+      <a class="tab active" href="#"><span class="tab-icon">👤</span><span>Profile</span></a>
+    </nav>
+  </body>
+</html>
